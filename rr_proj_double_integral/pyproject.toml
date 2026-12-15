@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rr-proj-double-integral"
+version = "0.1.0"
+description = "Symbolic and numerical evaluation and visualization of double integrals."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "sympy>=1.12",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+# The package directory itself is the project root (see SPEC.md), so the
+# import name `rr_proj_double_integral` is mapped to the directory with this file.
+[tool.setuptools]
+package-dir = { "rr_proj_double_integral" = "." }
+packages = ["rr_proj_double_integral", "rr_proj_double_integral.src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Make `import rr_proj_double_integral` work without installing the package.
+pythonpath = [".."]
